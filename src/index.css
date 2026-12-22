@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-primary: #253B67;
+  --color-primary-hover: #1B2C50;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary-slate: #48617B;
+  --color-accent: #C16845;
+  --color-accent-bg: #FBEDE5;
+  --color-accent-foreground: #FFFFFF;
+
+  --color-bg: #F5F5F2;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #EDEFEF;
+  --color-sidebar-bg: #202937;
+  --color-sidebar-active-bg: #344969;
+  --color-sidebar-active-text: #E7EFFB;
+  --color-sidebar-text: #C9D3E0;
+  --color-sidebar-muted: #8FA0B5;
+  --color-sidebar-border: #2E3A4C;
+
+  --color-text: #232B36;
+  --color-text-secondary: #566170;
+  --color-text-muted: #697582;
+  --color-border: #DFE3E7;
+
+  --color-success: #23815B;
+  --color-success-bg: #E8F5EF;
+  --color-info: #286FA8;
+  --color-info-bg: #E9F2FA;
+  --color-warning: #AD6814;
+  --color-warning-bg: #FBF3E4;
+  --color-error: #B93644;
+  --color-error-bg: #FAECEF;
+
+  --font-ui: 'Manrope', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --font-heading: 'IBM Plex Sans', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --sidebar-width: 272px;
+  --sidebar-collapsed-width: 72px;
+  --header-height: 64px;
+}
+
+.dark {
+  --color-primary: #9FB8EF;
+  --color-primary-hover: #B6C9F3;
+  --color-primary-foreground: #121822;
+  --color-secondary-slate: #98ACC4;
+  --color-accent: #F2A58A;
+  --color-accent-bg: #3A2924;
+  --color-accent-foreground: #1E1614;
+
+  --color-bg: #151B25;
+  --color-surface: #242F40;
+  --color-surface-secondary: #303D50;
+  --color-sidebar-bg: #1B2533;
+  --color-sidebar-active-bg: #344969;
+  --color-sidebar-active-text: #E7EFFB;
+  --color-sidebar-text: #C1CCD9;
+  --color-sidebar-muted: #8899AE;
+  --color-sidebar-border: #2D3B4F;
+
+  --color-text: #F3F6FA;
+  --color-text-secondary: #C1CCD9;
+  --color-text-muted: #98A7BA;
+  --color-border: #405064;
+
+  --color-success: #80D6A6;
+  --color-success-bg: #1B332A;
+  --color-info: #91C8F6;
+  --color-info-bg: #1B2E42;
+  --color-warning: #F5CC83;
+  --color-warning-bg: #352B1B;
+  --color-error: #F5A5AE;
+  --color-error-bg: #3A2026;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-ref {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-heading);
+}
+
+/* Custom slim scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(105, 117, 130, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(105, 117, 130, 0.55);
+}
+
+/* Table density helpers */
+.density-compact td,
+.density-compact th {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.density-comfortable td,
+.density-comfortable th {
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+/* Subtle studio grid accent for headers */
+.studio-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
